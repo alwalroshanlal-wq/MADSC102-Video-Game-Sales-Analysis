@@ -1,0 +1,805 @@
+{
+  "datasets": [
+    {
+      "name": "vgsales_clean",
+      "displayName": "Video Game Sales",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT *\nFROM workspace.default.vgsales_clean",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vg_top_publishers",
+      "displayName": "Top 10 Publishers by Global Sales",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT Publisher, SUM(Global_Sales) AS total_global_sales\nFROM workspace.default.vgsales_clean\nGROUP BY Publisher\nORDER BY total_global_sales DESC\nLIMIT 10",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vg_top_games",
+      "displayName": "Top 10 Games by Global Sales",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT Name, Platform, Year, Genre, Publisher, Global_Sales\nFROM workspace.default.vgsales_clean\nORDER BY Global_Sales DESC\nLIMIT 10",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "1052c384",
+      "displayName": "Sales Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_platform",
+            "queries": [
+              {
+                "name": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Platform",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Platform",
+                      "expression": "`Platform`"
+                    },
+                    {
+                      "name": "Platform_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Platform"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Platform",
+                    "queryName": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Platform"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_genre",
+            "queries": [
+              {
+                "name": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Genre",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Genre",
+                      "expression": "`Genre`"
+                    },
+                    {
+                      "name": "Genre_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Genre"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Genre",
+                    "queryName": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Genre"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_publisher",
+            "queries": [
+              {
+                "name": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Publisher",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Publisher",
+                      "expression": "`Publisher`"
+                    },
+                    {
+                      "name": "Publisher_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Publisher"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Publisher",
+                    "queryName": "dashboards/01f1eb798b58148083be0a40a420e1d2/datasets/01f1ec3dbc9e10f59345541308cfd6ab_Publisher"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_global_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "sum(Global_Sales)",
+                      "expression": "SUM(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Global Sales (M units)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Global_Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_game_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Game Releases Tracked",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "avg(Global_Sales)",
+                      "expression": "AVG(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Sales per Release",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(Global_Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_top_game",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "max(Global_Sales)",
+                      "expression": "MAX(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Best-Selling Game Release (M units)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(Global_Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_genre_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Genre",
+                      "expression": "`Genre`"
+                    },
+                    {
+                      "name": "sum(Global_Sales)",
+                      "expression": "SUM(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Global Sales by Genre"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Genre",
+                  "displayName": "Genre",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Global_Sales)",
+                  "displayName": "Global Sales (M)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Genre",
+                  "displayName": "Genre",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_year_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Year",
+                      "expression": "`Year`"
+                    },
+                    {
+                      "name": "sum(Global_Sales)",
+                      "expression": "SUM(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Global Sales by Game Release Year",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Year",
+                  "displayName": "Year",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Global_Sales)",
+                  "displayName": "Global Sales (M)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Year",
+                  "displayName": "Year",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 5,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_platform_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "Platform",
+                      "expression": "`Platform`"
+                    },
+                    {
+                      "name": "sum(Global_Sales)",
+                      "expression": "SUM(`Global_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Global Sales by Platform"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Platform",
+                  "displayName": "Platform",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Global_Sales)",
+                  "displayName": "Global Sales (M)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Platform",
+                  "displayName": "Platform",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_top_publishers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vg_top_publishers",
+                  "fields": [
+                    {
+                      "name": "Publisher",
+                      "expression": "`Publisher`"
+                    },
+                    {
+                      "name": "sum(total_global_sales)",
+                      "expression": "SUM(`total_global_sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Publishers by Global Sales"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Publisher",
+                  "displayName": "Publisher",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_global_sales)",
+                  "displayName": "Global Sales (M)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Publisher",
+                  "displayName": "Publisher",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 11,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "table_region_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vgsales_clean",
+                  "fields": [
+                    {
+                      "name": "sum(NA_Sales)",
+                      "expression": "SUM(`NA_Sales`)"
+                    },
+                    {
+                      "name": "sum(EU_Sales)",
+                      "expression": "SUM(`EU_Sales`)"
+                    },
+                    {
+                      "name": "sum(JP_Sales)",
+                      "expression": "SUM(`JP_Sales`)"
+                    },
+                    {
+                      "name": "sum(Other_Sales)",
+                      "expression": "SUM(`Other_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sales by Region (M units)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "sum(NA_Sales)"
+                  },
+                  {
+                    "fieldName": "sum(EU_Sales)"
+                  },
+                  {
+                    "fieldName": "sum(JP_Sales)"
+                  },
+                  {
+                    "fieldName": "sum(Other_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 4,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "table_top_games",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vg_top_games",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "expression": "`Name`"
+                    },
+                    {
+                      "name": "Platform",
+                      "expression": "`Platform`"
+                    },
+                    {
+                      "name": "Year",
+                      "expression": "`Year`"
+                    },
+                    {
+                      "name": "Genre",
+                      "expression": "`Genre`"
+                    },
+                    {
+                      "name": "Publisher",
+                      "expression": "`Publisher`"
+                    },
+                    {
+                      "name": "Global_Sales",
+                      "expression": "`Global_Sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Games by Global Sales"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Name"
+                  },
+                  {
+                    "fieldName": "Platform"
+                  },
+                  {
+                    "fieldName": "Year"
+                  },
+                  {
+                    "fieldName": "Genre"
+                  },
+                  {
+                    "fieldName": "Publisher"
+                  },
+                  {
+                    "fieldName": "Global_Sales"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 17,
+            "width": 8,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
